@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f7f8f3;
+  --foreground: #14213d;
+  --muted: #64748b;
+  --line: #d8ddd0;
+  --accent: #2f9d75;
+  --accent-strong: #1f7a59;
+  --warm: #d46b4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--foreground);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(247, 248, 243, 0.9)),
+    var(--background);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+@layer components {
+  .page-shell {
+    width: min(1180px, calc(100vw - 32px));
+    margin: 0 auto;
+  }
+
+  .surface {
+    border: 1px solid rgba(20, 33, 61, 0.12);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 44px rgba(20, 33, 61, 0.08);
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: #334155;
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid rgba(20, 33, 61, 0.16);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 0.65rem 0.75rem;
+    color: var(--foreground);
+    outline: none;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 157, 117, 0.15);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.55rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1;
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease,
+      background 140ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-strong);
+  }
+
+  .btn-secondary {
+    border-color: rgba(20, 33, 61, 0.16);
+    background: #ffffff;
+    color: var(--foreground);
+  }
+
+  .btn-danger {
+    background: #b42318;
+    color: #ffffff;
+  }
+
+  .stat-tile {
+    border: 1px solid rgba(20, 33, 61, 0.11);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    padding: 1rem;
+  }
+}

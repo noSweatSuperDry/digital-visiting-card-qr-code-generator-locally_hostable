@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: your_company_name-qr-code-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: your_company_name_qr_code
+      POSTGRES_USER: your_company_name
+      POSTGRES_PASSWORD: your_company_name
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U your_company_name -d your_company_name_qr_code"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

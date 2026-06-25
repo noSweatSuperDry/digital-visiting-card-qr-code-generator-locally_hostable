@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  REMOVED
+}
+
+model User {
+  id             String      @id @default(cuid())
+  email          String      @unique
+  passwordHash   String?
+  role           Role        @default(USER)
+  status         UserStatus  @default(ACTIVE)
+
+  name           String
+  position       String?
+  phone          String?
+  companyName    String?
+  website        String?
+
+  imageUrl       String?
+  companyLogoUrl String?
+
+  cardSlug       String      @unique
+  qrCodeUrl      String?
+
+  socials        SocialLink[]
+  cardViews      CardView[]
+  slugRedirects  SlugRedirect[]
+
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  removedAt      DateTime?
+
+  @@index([role])
+  @@index([status])
+  @@index([cardSlug])
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  userId    String
+  platform  String
+  label     String?
+  url       String
+  icon      String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model CardView {
+  id        String   @id @default(cuid())
+  userId    String
+  viewedAt  DateTime @default(now())
+
+  referrer  String?
+  userAgent String?
+  ipHash    String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([viewedAt])
+}
+
+model SlugRedirect {
+  id        String   @id @default(cuid())
+  oldSlug   String   @unique
+  newSlug   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([newSlug])
+}
